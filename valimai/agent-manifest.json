@@ -1,0 +1,83 @@
+{
+  "brand": "ValimAI Assistant",
+  "networks": [
+    {
+      "name": "valimai_electronics",
+      "front_man": "valimai_assistant",
+      "hocon": "./valimai_electronics.network.json",
+      "description": "Find phones and TVs, compare versions and prices, fill your cart and place a demo order.",
+      "tags": [
+        "agentified-website",
+        "electronics",
+        "shopping"
+      ],
+      "sample_queries": [
+        "Which phones under ₹20,000 do you have, and how soon can you deliver them?",
+        "Compare the 55-inch Aruvi 4K UHD TV with the 55-inch Lumora QLED TV.",
+        "Add the 43-inch Aruvi Smart TV to my cart.",
+        "Order one Vela S3 with 6 GB RAM for home delivery to PIN code 600001. My name is Priya Raman.",
+        "Can I pay in EMI or exchange my old phone?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "valimai_electronics",
+    "front_man": "valimai_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5641"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "valimai_electronics",
+        "front_man": "valimai_assistant",
+        "aliases": [
+          "valimai_electronics",
+          "valimai_assistant"
+        ],
+        "url": "valimai_electronics"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_store_state",
+      "compare_variants",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order",
+      "get_offer"
+    ]
+  }
+}

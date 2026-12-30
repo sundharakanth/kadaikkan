@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "store": {
+    "id": "nermai",
+    "name": "NermAI Electronics",
+    "network": "nermai_electronics",
+    "currency": "INR"
+  },
+  "note": "Sample data for a fictional demo store. Built from js/store-data.js by tools/build_offers.mjs; do not edit by hand.",
+  "offers": [
+    {
+      "variantId": "orbix-nova-5g-8-128",
+      "productId": "orbix-nova-5g",
+      "product": "Orbix Nova 5G",
+      "variant": "8 GB RAM, 128 GB",
+      "specs": {
+        "ramGB": 8,
+        "storageGB": 128
+      },
+      "priceINR": 18299,
+      "mrpINR": 18299,
+      "instantDiscountINR": 0,
+      "youPayINR": 18299,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 18299,
+      "inStock": true,
+      "deliveryDays": 3,
+      "warrantyMonths": 24,
+      "conditionalOffers": []
+    },
+    {
+      "variantId": "orbix-nova-5g-8-256",
+      "productId": "orbix-nova-5g",
+      "product": "Orbix Nova 5G",
+      "variant": "8 GB RAM, 256 GB",
+      "specs": {
+        "ramGB": 8,
+        "storageGB": 256
+      },
+      "priceINR": 20299,
+      "mrpINR": 20299,
+      "instantDiscountINR": 0,
+      "youPayINR": 20299,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 20299,
+      "inStock": false,
+      "deliveryDays": 4,
+      "warrantyMonths": 24,
+      "conditionalOffers": []
+    },
+    {
+      "variantId": "vela-s3-6-128",
+      "productId": "vela-s3",
+      "product": "Vela S3",
+      "variant": "6 GB RAM, 128 GB",
+      "specs": {
+        "ramGB": 6,
+        "storageGB": 128
+      },
+      "priceINR": 12299,
+      "mrpINR": 12299,
+      "instantDiscountINR": 0,
+      "youPayINR": 12299,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 12299,
+      "inStock": true,
+      "deliveryDays": 3,
+      "warrantyMonths": 24,
+      "conditionalOffers": []
+    },
+    {
+      "variantId": "vela-s3-8-128",
+      "productId": "vela-s3",
+      "product": "Vela S3",
+      "variant": "8 GB RAM, 128 GB",
+      "specs": {
+        "ramGB": 8,
+        "storageGB": 128
+      },
+      "priceINR": 13799,
+      "mrpINR": 13799,
+      "instantDiscountINR": 0,
+      "youPayINR": 13799,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 13799,
+      "inStock": true,
+      "deliveryDays": 3,
+      "warrantyMonths": 24,
+      "conditionalOffers": []
+    },
+    {
+      "variantId": "aruvi-smart-32",
+      "productId": "aruvi-smart",
+      "product": "Aruvi Smart TV",
+      "variant": "32-inch HD Ready",
+      "specs": {
+        "screenInches": 32,
+        "resolution": "HD Ready",
+        "panel": "LED"
+      },
+      "priceINR": 11290,
+      "mrpINR": 11290,
+      "instantDiscountINR": 0,
+      "youPayINR": 11290,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 11290,
+      "inStock": true,
+      "deliveryDays": 4,
+      "warrantyMonths": 24,
+      "conditionalOffers": []
+    },
+    {
+      "variantId": "aruvi-smart-43",
+      "productId": "aruvi-smart",
+      "product": "Aruvi Smart TV",
+      "variant": "43-inch Full HD",
+      "specs": {
+        "screenInches": 43,
+        "resolution": "Full HD",
+        "panel": "LED"
+      },
+      "priceINR": 18690,
+      "mrpINR": 18690,
+      "instantDiscountINR": 0,
+      "youPayINR": 18690,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 18690,
+      "inStock": true,
+      "deliveryDays": 4,
+      "warrantyMonths": 24,
+      "conditionalOffers": []
+    },
+    {
+      "variantId": "aruvi-4k-55",
+      "productId": "aruvi-4k",
+      "product": "Aruvi 4K UHD TV",
+      "variant": "55-inch 4K UHD",
+      "specs": {
+        "screenInches": 55,
+        "resolution": "4K UHD",
+        "panel": "LED"
+      },
+      "priceINR": 36490,
+      "mrpINR": 36490,
+      "instantDiscountINR": 0,
+      "youPayINR": 36490,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 36490,
+      "inStock": true,
+      "deliveryDays": 5,
+      "warrantyMonths": 24,
+      "conditionalOffers": []
+    },
+    {
+      "variantId": "lumora-qled-55",
+      "productId": "lumora-qled",
+      "product": "Lumora QLED TV",
+      "variant": "55-inch QLED",
+      "specs": {
+        "screenInches": 55,
+        "resolution": "4K UHD",
+        "panel": "QLED"
+      },
+      "priceINR": 40490,
+      "mrpINR": 40490,
+      "instantDiscountINR": 0,
+      "youPayINR": 40490,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 40490,
+      "inStock": true,
+      "deliveryDays": 5,
+      "warrantyMonths": 24,
+      "conditionalOffers": []
+    }
+  ]
+}

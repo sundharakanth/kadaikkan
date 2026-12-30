@@ -1,0 +1,83 @@
+{
+  "brand": "Kadaikkan",
+  "networks": [
+    {
+      "name": "kadaikkan",
+      "front_man": "kadaikkan_assistant",
+      "hocon": "./kadaikkan.network.json",
+      "description": "Compare a phone or TV across ValimAI, ThiramAI and NermAI by total price, delivery and warranty.",
+      "tags": [
+        "agentified-website",
+        "comparison",
+        "shopping"
+      ],
+      "sample_queries": [
+        "Find the best offer for the Orbix Nova 5G with 8 GB RAM and 128 GB across all stores.",
+        "Which store has the 55-inch Lumora QLED TV cheapest, and which delivers it fastest?",
+        "I want a phone with at least 8 GB RAM and 128 GB storage. Compare the options across stores.",
+        "Which of the stores is the honest one, and what does that mean?",
+        "Can you order the cheapest one for me and pay with my card?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8081",
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the store sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kadaikkan",
+    "front_man": "kadaikkan_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b4f5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kadaikkan",
+        "front_man": "kadaikkan_assistant",
+        "aliases": [
+          "kadaikkan",
+          "kadaikkan_assistant"
+        ],
+        "url": "kadaikkan"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_kadaikkan_state",
+      "rank_offers"
+    ]
+  }
+}

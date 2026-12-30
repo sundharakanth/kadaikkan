@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "kadaikkan"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

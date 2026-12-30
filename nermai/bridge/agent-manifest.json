@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "nermai_electronics"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

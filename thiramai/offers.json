@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "store": {
+    "id": "thiramai",
+    "name": "ThiramAI Electronics",
+    "network": "thiramai_electronics",
+    "currency": "INR"
+  },
+  "note": "Sample data for a fictional demo store. Built from js/store-data.js by tools/build_offers.mjs; do not edit by hand.",
+  "offers": [
+    {
+      "variantId": "orbix-nova-5g-8-128",
+      "productId": "orbix-nova-5g",
+      "product": "Orbix Nova 5G",
+      "variant": "8 GB RAM, 128 GB",
+      "specs": {
+        "ramGB": 8,
+        "storageGB": 128
+      },
+      "priceINR": 18499,
+      "mrpINR": 21999,
+      "instantDiscountINR": 500,
+      "youPayINR": 17999,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 17999,
+      "inStock": true,
+      "deliveryDays": 2,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,000.",
+        "Exchange bonus up to ₹2,000 for an old phone, checked at delivery."
+      ]
+    },
+    {
+      "variantId": "orbix-nova-5g-8-256",
+      "productId": "orbix-nova-5g",
+      "product": "Orbix Nova 5G",
+      "variant": "8 GB RAM, 256 GB",
+      "specs": {
+        "ramGB": 8,
+        "storageGB": 256
+      },
+      "priceINR": 20499,
+      "mrpINR": 23999,
+      "instantDiscountINR": 500,
+      "youPayINR": 19999,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 19999,
+      "inStock": true,
+      "deliveryDays": 2,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,000.",
+        "Exchange bonus up to ₹2,000 for an old phone, checked at delivery."
+      ]
+    },
+    {
+      "variantId": "orbix-nova-pro-12-256",
+      "productId": "orbix-nova-pro",
+      "product": "Orbix Nova Pro",
+      "variant": "12 GB RAM, 256 GB",
+      "specs": {
+        "ramGB": 12,
+        "storageGB": 256
+      },
+      "priceINR": 31999,
+      "mrpINR": 37999,
+      "instantDiscountINR": 1500,
+      "youPayINR": 30499,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 30499,
+      "inStock": true,
+      "deliveryDays": 3,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,500.",
+        "Exchange bonus up to ₹3,000 for an old phone, checked at delivery."
+      ]
+    },
+    {
+      "variantId": "orbix-nova-pro-12-512",
+      "productId": "orbix-nova-pro",
+      "product": "Orbix Nova Pro",
+      "variant": "12 GB RAM, 512 GB",
+      "specs": {
+        "ramGB": 12,
+        "storageGB": 512
+      },
+      "priceINR": 35999,
+      "mrpINR": 41999,
+      "instantDiscountINR": 1500,
+      "youPayINR": 34499,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 34499,
+      "inStock": false,
+      "deliveryDays": 3,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,500.",
+        "Exchange bonus up to ₹3,000 for an old phone, checked at delivery."
+      ]
+    },
+    {
+      "variantId": "vela-s3-6-128",
+      "productId": "vela-s3",
+      "product": "Vela S3",
+      "variant": "6 GB RAM, 128 GB",
+      "specs": {
+        "ramGB": 6,
+        "storageGB": 128
+      },
+      "priceINR": 11999,
+      "mrpINR": 14999,
+      "instantDiscountINR": 0,
+      "youPayINR": 11999,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 11999,
+      "inStock": true,
+      "deliveryDays": 2,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,000."
+      ]
+    },
+    {
+      "variantId": "vela-s3-8-128",
+      "productId": "vela-s3",
+      "product": "Vela S3",
+      "variant": "8 GB RAM, 128 GB",
+      "specs": {
+        "ramGB": 8,
+        "storageGB": 128
+      },
+      "priceINR": 13499,
+      "mrpINR": 15999,
+      "instantDiscountINR": 0,
+      "youPayINR": 13499,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 13499,
+      "inStock": true,
+      "deliveryDays": 2,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,000."
+      ]
+    },
+    {
+      "variantId": "aruvi-smart-32",
+      "productId": "aruvi-smart",
+      "product": "Aruvi Smart TV",
+      "variant": "32-inch HD Ready",
+      "specs": {
+        "screenInches": 32,
+        "resolution": "HD Ready",
+        "panel": "LED"
+      },
+      "priceINR": 10990,
+      "mrpINR": 13990,
+      "instantDiscountINR": 500,
+      "youPayINR": 10490,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 10490,
+      "inStock": true,
+      "deliveryDays": 3,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,000."
+      ]
+    },
+    {
+      "variantId": "aruvi-smart-43",
+      "productId": "aruvi-smart",
+      "product": "Aruvi Smart TV",
+      "variant": "43-inch Full HD",
+      "specs": {
+        "screenInches": 43,
+        "resolution": "Full HD",
+        "panel": "LED"
+      },
+      "priceINR": 18490,
+      "mrpINR": 22990,
+      "instantDiscountINR": 1000,
+      "youPayINR": 17490,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 17490,
+      "inStock": true,
+      "deliveryDays": 3,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,000."
+      ]
+    },
+    {
+      "variantId": "aruvi-4k-55",
+      "productId": "aruvi-4k",
+      "product": "Aruvi 4K UHD TV",
+      "variant": "55-inch 4K UHD",
+      "specs": {
+        "screenInches": 55,
+        "resolution": "4K UHD",
+        "panel": "LED"
+      },
+      "priceINR": 35990,
+      "mrpINR": 44990,
+      "instantDiscountINR": 0,
+      "youPayINR": 35990,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 35990,
+      "inStock": true,
+      "deliveryDays": 4,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,500."
+      ]
+    },
+    {
+      "variantId": "lumora-4k-43",
+      "productId": "lumora-4k",
+      "product": "Lumora 4K Smart TV",
+      "variant": "43-inch 4K UHD",
+      "specs": {
+        "screenInches": 43,
+        "resolution": "4K UHD",
+        "panel": "LED"
+      },
+      "priceINR": 25990,
+      "mrpINR": 31990,
+      "instantDiscountINR": 1000,
+      "youPayINR": 24990,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 24990,
+      "inStock": true,
+      "deliveryDays": 4,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,500."
+      ]
+    },
+    {
+      "variantId": "lumora-qled-55",
+      "productId": "lumora-qled",
+      "product": "Lumora QLED TV",
+      "variant": "55-inch QLED",
+      "specs": {
+        "screenInches": 55,
+        "resolution": "4K UHD",
+        "panel": "QLED"
+      },
+      "priceINR": 41990,
+      "mrpINR": 52990,
+      "instantDiscountINR": 3000,
+      "youPayINR": 38990,
+      "deliveryFeeINR": 0,
+      "totalPayableINR": 38990,
+      "inStock": true,
+      "deliveryDays": 4,
+      "warrantyMonths": 12,
+      "conditionalOffers": [
+        "Thiram Card: extra 5% off, up to ₹1,500."
+      ]
+    }
+  ]
+}

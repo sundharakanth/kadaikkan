@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ThiramAI Electronics, a fictional demo store. Smart deals on phones and TVs, with every offer spelled out. An AI assistant answers from the store's own catalogue.">
+    <title>ThiramAI Electronics: smart deals on phones and tvs, with every offer spelled out</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="ThiramAI Electronics, home">
+        <span class="wordmark-name">Thiram<span class="wordmark-ai">AI</span></span>
+        <span class="wordmark-tamil" lang="ta">திறமை</span>
+        <span class="wordmark-tagline">The smart deal-maker</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#compare">Compare</a>
+        <a href="#cart">Your cart <span id="cart-count" class="cart-count">(0)</span></a>
+        <a href="#store">Store info</a>
+        <a href="#assistant">Ask the assistant</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-heading">
+        <p class="hero-tagline">The smart deal-maker</p>
+        <h1 id="hero-heading">Smart deals on phones and TVs, with every offer spelled out.</h1>
+        <ul class="promises">
+          <li><strong>Instant discounts</strong> on selected models, already in the price</li>
+          <li><strong>Thiram Card offers</strong> extra savings, conditions apply</li>
+          <li><strong>Free delivery</strong> in 2 to 4 days</li>
+        </ul>
+        <p id="demo-note" class="demo-note">This is a fictional demo store for the Open Agentic Web Challenge. Brands, prices and stock are sample data. No payment is taken and nothing is shipped.</p>
+      </section>
+
+      <div class="shop">
+        <section id="catalogue" class="catalogue" aria-labelledby="catalogue-heading">
+          <div class="catalogue-head">
+            <h2 id="catalogue-heading">Catalogue</h2>
+            <div id="filters" class="filters" role="group" aria-label="Show a category"></div>
+          </div>
+          <p class="catalogue-note">Prices in rupees, including GST. Pick a version on each card, then add it to your cart or compare it.</p>
+          <div id="product-list" class="product-list"></div>
+          <noscript>Please turn on JavaScript to see the catalogue and place a demo order.</noscript>
+        </section>
+
+        <section id="cart" class="cart" aria-labelledby="cart-heading">
+          <h2 id="cart-heading">Your cart</h2>
+          <p id="empty-cart">Your cart is empty. Add a phone or TV to get started.</p>
+          <ul id="cart-items" class="cart-items"></ul>
+          <p class="total">Total <strong id="cart-total">₹0</strong></p>
+          <p id="cart-delivery" class="cart-delivery"></p>
+          <form id="checkout-form" novalidate>
+            <label for="customer-name">Your name</label>
+            <input id="customer-name" name="customerName" autocomplete="name" required maxlength="80">
+            <label for="fulfillment">Delivery or pickup</label>
+            <select id="fulfillment" name="fulfillment">
+              <option value="delivery">Home delivery (free)</option>
+              <option value="pickup">Store pickup (free)</option>
+            </select>
+            <div id="pincode-fields">
+              <label for="pincode">PIN code</label>
+              <input id="pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6">
+            </div>
+            <button id="place-order" type="submit" disabled>Place demo order</button>
+          </form>
+          <p id="cart-status" class="visually-hidden" role="status"></p>
+        </section>
+      </div>
+
+      <section id="compare" class="compare" aria-labelledby="compare-heading">
+        <div class="compare-head">
+          <h2 id="compare-heading">Compare</h2>
+          <button id="compare-clear" class="compare-clear" type="button" hidden>Clear comparison</button>
+        </div>
+        <p id="compare-status" class="compare-status" role="status"></p>
+        <div class="compare-scroll">
+          <table id="compare-table" class="compare-table" hidden></table>
+        </div>
+      </section>
+
+      <section id="confirmation" class="confirmation" aria-labelledby="confirmation-heading" tabindex="-1" hidden>
+        <h2 id="confirmation-heading">Demo order placed</h2>
+        <p id="order-summary"></p>
+        <ul id="order-items"></ul>
+        <p id="order-total"></p>
+        <p>This order is simulated. Refreshing the page clears it.</p>
+      </section>
+
+      <section id="store" class="store" aria-labelledby="store-heading">
+        <h2 id="store-heading">Store info</h2>
+        <dl id="store-facts" class="store-facts"></dl>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask ThiramAI</h2>
+        <p>Ask about any phone or TV in the catalogue, compare versions, fill your cart and place a demo order.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <div id="compare-tray" class="compare-tray" role="region" aria-label="Versions picked to compare" hidden>
+      <p id="compare-tray-text" class="compare-tray-text"></p>
+      <div class="compare-tray-actions">
+        <a id="compare-now" class="compare-now" href="#compare">Compare now</a>
+        <button id="compare-tray-clear" class="compare-tray-clear" type="button">Clear</button>
+      </div>
+    </div>
+    <a id="ask-fab" class="ask-fab" href="#assistant">Ask ThiramAI</a>
+    <footer class="footer">ThiramAI Electronics is a fictional store. A demo for the Open Agentic Web Challenge.</footer>
+  </body>
+</html>

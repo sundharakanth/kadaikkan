@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "thiramai_electronics",
+      "front_man": "thiramai_assistant",
+      "aliases": [
+        "thiramai_electronics",
+        "thiramai_assistant"
+      ],
+      "url": "thiramai_electronics"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

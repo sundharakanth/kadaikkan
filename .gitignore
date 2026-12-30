@@ -1,0 +1,19 @@
+# Local development leftovers: not part of the project
+.DS_Store
+node_modules/
+ 
+# Backups and one-off patch scripts used while building (not part of the project)
+/.phase*/
+/.spike_backup/
+/apply_*.mjs
+/apply_*.txt
+/fix_*.mjs
+/*.orig
+/*_bundle.txt
+ 
+# The challenge's own toolkit: clone it inside this folder (see README.md); it is not part of this repo
+/agentic-web/
+ 
+# Older site generator: it would overwrite the current stores, so it is not published
+/_generator/
+/kadaikkan_*.txt

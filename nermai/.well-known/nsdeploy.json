@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "nermai_electronics",
+      "front_man": "nermai_assistant",
+      "aliases": [
+        "nermai_electronics",
+        "nermai_assistant"
+      ],
+      "url": "nermai_electronics"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

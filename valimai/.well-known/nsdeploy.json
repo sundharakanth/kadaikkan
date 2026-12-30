@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "valimai_electronics",
+      "front_man": "valimai_assistant",
+      "aliases": [
+        "valimai_electronics",
+        "valimai_assistant"
+      ],
+      "url": "valimai_electronics"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
