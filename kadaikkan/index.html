@@ -1,74 +1,113 @@
 <!doctype html>
 <html lang="en-IN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Kadaikkan asks each store's own AI assistant for its offer, then ranks them in plain code: lowest total, fastest delivery and longest warranty. A demo for the Open Agentic Web Challenge.">
-    <title>Kadaikkan: one glance across every store</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
-    <script type="module" src="script.js"></script>
-    <script type="module" src="site.js"></script>
-  </head>
-  <body>
-    <header class="masthead">
-      <a class="wordmark" href="#top" aria-label="Kadaikkan, home">
-        <span class="wordmark-name">Kadaikkan</span>
-        <span class="wordmark-tamil" lang="ta">கடைக்கண்</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#how">How it works</a>
-        <a href="#stores">Stores</a>
-        <a href="#results">Results</a>
-        <a href="#assistant">Ask Kadaikkan</a>
-      </nav>
-    </header>
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-heading">
-        <h1 id="hero-heading">One glance across every store.</h1>
-        <p class="lede">Kadaikkan asks each store's own assistant for its offer, then ranks the offers in plain code. You see the lowest total, the fastest delivery and the longest warranty side by side, and you order on the store's own site.</p>
-        <p class="name-note"><span lang="ta">கடைக்கண்</span> (kadaikkan) is Tamil for a sideways glance. It also reads as <i>kadai</i>, a shop, and <i>kan</i>, an eye.</p>
-        <p id="demo-note" class="demo-note">A demo for the Open Agentic Web Challenge. The three stores are fictional and their prices are sample data.</p>
-      </section>
-
-      <section id="how" class="how" aria-labelledby="how-heading">
-        <h2 id="how-heading">How it works</h2>
-        <ol class="steps">
-          <li><strong>Discover.</strong> With your consent, Kadaikkan asks each store's own assistant. The store answers from its own website, with its own code.</li>
-          <li><strong>Compare.</strong> The ranking is plain code, not the AI: totals, differences, delivery and warranty are worked out exactly.</li>
-          <li><strong>Verify.</strong> Coming next: each price checked against the store's own published offers, so no AI step can change a number unnoticed.</li>
-        </ol>
-      </section>
-
-      <section id="stores" class="stores" aria-labelledby="stores-heading">
-        <h2 id="stores-heading">Participating stores</h2>
-        <ul id="store-list" class="store-list"></ul>
-      </section>
-
-      <section id="results" class="results" aria-labelledby="results-heading">
-        <h2 id="results-heading">Latest comparison</h2>
-        <p id="results-status" class="results-status" role="status"></p>
-        <div class="results-scroll">
-          <table id="results-table" class="results-table" hidden></table>
-        </div>
-        <ul id="results-notes" class="results-notes"></ul>
-      </section>
-
-      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask Kadaikkan</h2>
-        <p>Name a phone or TV, or describe what you need. Kadaikkan asks the stores and ranks their offers.</p>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Each store's assistant also runs here, on your key, after you allow it on a card. You confirm anything that cannot be undone before it happens.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div class="assistant-panels">
-            <div data-ns-slot="chat"></div>
-            <div data-ns-slot="agents"></div>
-          </div>
-          <div data-ns-slot="settings"></div>
-        </div>
-      </section>
-    </main>
-    <footer class="footer">Kadaikkan compares fictional demo stores. A demo for the Open Agentic Web Challenge.</footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kadaikkan asks each store's own AI assistant for its offer, then ranks them in plain code: lowest total, fastest delivery and longest warranty. A demo for the Open Agentic Web Challenge.">
+<title>Kadaikkan: one glance across every store</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="masthead">
+<a class="wordmark" href="#top" aria-label="Kadaikkan, home">
+<span class="wordmark-name">Kadaikkan</span>
+</a>
+<nav aria-label="Main navigation">
+<a href="#how">How it works</a>
+<a href="#stores">Stores</a>
+<a href="#results">Results</a>
+<a href="#assistant">Ask Kadaikkan</a>
+<a href="#trust">Trust</a>
+</nav>
+<a class="button masthead-cta" href="#assistant">Compare now</a>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-heading">
+<div class="hero-text">
+<p class="eyebrow">Open Agentic Web demo · agent-to-agent shopping</p>
+          <h1 id="hero-heading">One glance across <em>every store.</em></h1>
+<p class="lede">Kadaikkan is a shopping assistant that compares one phone or TV across three online stores. It doesn't scrape their pages. With your permission, it asks each store's own AI agent for an offer, then plain code ranks the offers by total price, delivery and warranty. You buy on the store's own site.</p>
+<p class="name-note">Kadaikkan (<span lang="ta">கடைக்கண்</span>) is Tamil for a sideways glance. It also reads as <i>kadai</i>, a shop, and <i>kan</i>, an eye.</p>
+<p id="demo-note" class="demo-note">A demo for the Open Agentic Web Challenge. The three stores are fictional and their prices are sample data.</p>
+<p class="try">Try it: in <a href="#assistant">Ask Kadaikkan</a>, type <q>Compare Orbix Nova 5G 8 GB RAM 128 GB</q>.</p>
+          <p><a class="button" href="#assistant">Compare now</a></p>
+</div>
+<aside class="sample" aria-label="Sample result, fictional data">
+<p class="sample-label">Sample result (fictional data)</p>
+<table class="sample-table">
+<tr class="best"><td>1 · ThiramAI Electronics</td><td>₹17,999</td><td>2 days</td></tr>
+<tr><td>2 · NermAI Electronics</td><td>₹18,299</td><td>3 days</td></tr>
+<tr><td>3 · ValimAI Electronics</td><td>₹18,999</td><td></td></tr>
+</table>
+<p class="sample-pill">✓ Each offer checked against the store's published offers.json</p>
+</aside>
+</section>
+<section id="how" class="how" aria-labelledby="how-heading">
+<h2 id="how-heading">How it works</h2>
+<div class="flow" aria-hidden="true">
+<span class="flow-box">You<small>your browser</small></span><span class="flow-arrow">→</span>
+<span class="flow-box">Kadaikkan's assistant<small>your AI key</small></span><span class="flow-arrow">→ you allow →</span>
+<span class="flow-box">ValimAI</span><span class="flow-box">ThiramAI</span><span class="flow-box">NermAI</span><span class="flow-arrow">→</span>
+<span class="flow-box">Plain code ranks<small>then Verify</small></span>
+</div>
+<ol class="steps">
+<li><strong>Discover.</strong> With your consent, Kadaikkan asks each store's own assistant. The store answers from its own website, with its own code.</li>
+<li><strong>Compare.</strong> The ranking is plain code, not the AI: totals, differences, delivery and warranty are worked out exactly.</li>
+<li><strong>Verify.</strong> Each offer is checked against the store's own published offers.json, so no AI step can change a number unnoticed.</li>
+<li><strong>Order.</strong> You order on the store's own site. Kadaikkan never touches a cart.</li>
+</ol>
+</section>
+<section id="stores" class="stores" aria-labelledby="stores-heading">
+<h2 id="stores-heading">Participating stores</h2>
+<ul id="store-list" class="store-list"></ul>
+</section>
+<section id="results" class="results" aria-labelledby="results-heading">
+<h2 id="results-heading">Latest comparison</h2>
+<p id="results-status" class="results-status" role="status"></p>
+<div class="results-scroll">
+<table id="results-table" class="results-table" hidden></table>
+</div>
+<ul id="results-notes" class="results-notes"></ul>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+<h2 id="assistant-heading">Ask Kadaikkan</h2>
+<p>Name a phone or TV, or describe what you need. Kadaikkan asks the stores and ranks their offers.</p>
+<p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Each store's assistant also runs here, on your key, after you allow it on a card. You confirm anything that cannot be undone before it happens.</p>
+<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+<div id="agent-app">
+<div data-ns-slot="header"></div>
+<div class="assistant-panels">
+<div data-ns-slot="chat"></div>
+<div data-ns-slot="agents"></div>
+</div>
+<div data-ns-slot="settings"></div>
+</div>
+<div class="model-box">
+<h3>Which model works best?</h3>
+<p>A comparison makes several model calls in a row. Use a model that supports tool calls, for example a paid model or hosted Otari. Free plans with low per-minute limits and very small local models often fail part-way. No key? The README explains the local test server, which is not an AI.</p>
+</div>
+</section>
+<section id="trust" class="trust" aria-labelledby="trust-heading">
+<h2 id="trust-heading">How Kadaikkan earns your trust</h2>
+<ul class="trust-list">
+          <li><strong>You allow each store.</strong> Nothing is sent to a store until you allow it on a card. <a href="https://github.com/sundharakanth/kadaikkan/blob/main/kadaikkan/site.js">site.js</a></li>
+          <li><strong>Stores answer for themselves.</strong> Each store's own code builds its offer from its own data. <a href="https://github.com/sundharakanth/kadaikkan/tree/main/valimai">A store's code</a></li>
+          <li><strong>No AI retypes a price.</strong> Offers travel as private data, under named keys. <a href="https://github.com/sundharakanth/kadaikkan/blob/main/kadaikkan/tests/private_offers.test.mjs">Test</a></li>
+          <li><strong>Plain code ranks.</strong> Checked fields, total paid, fixed tie rules: delivery, then warranty. <a href="https://github.com/sundharakanth/kadaikkan/blob/main/kadaikkan/js/rank.js">rank.js</a></li>
+          <li><strong>Verify.</strong> Every offer is checked against the store's published offers.json. <a href="https://github.com/sundharakanth/kadaikkan/blob/main/kadaikkan/tests/verify.test.mjs">Test</a></li>
+          <li><strong>Named partners only.</strong> Kadaikkan talks only to listed store addresses. <a href="https://github.com/sundharakanth/kadaikkan/blob/main/kadaikkan/kadaikkan.network.json">Network file</a></li>
+        </ul>
+</section>
+<section class="for-stores" aria-labelledby="for-stores-heading">
+<h2 id="for-stores-heading">For stores</h2>
+<p>Join by publishing an agent with a <code>get_offer</code> action and an <code>offers.json</code> file. Code and template: <a href="https://github.com/sundharakanth/kadaikkan">github.com/sundharakanth/kadaikkan</a></p>
+</section>
+</main>
+<footer class="footer">Kadaikkan compares fictional demo stores. A demo for the Open Agentic Web Challenge.</footer>
+</body>
 </html>
+
+ 
