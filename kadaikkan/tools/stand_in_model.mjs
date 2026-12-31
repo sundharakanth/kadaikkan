@@ -60,7 +60,7 @@ function decide(messages, tools) {
         return { text: "Which phone or TV would you like to compare? For example: Orbix Nova 5G 8 GB RAM 128 GB." };
       }
       if (!called.some((name) => name.endsWith("_electronics"))) {
-        const request = ("Kadaikkan asks for OFFER lines for: " + userText).slice(0, 120);
+        const request = ("Kadaikkan requests offers for: " + userText).slice(0, 120);
         return { calls: partners.map((name) => [name, { request }]) };
       }
       if (!called.includes("website_rank_offers")) {
@@ -79,7 +79,7 @@ function decide(messages, tools) {
       return { text: "The stand-in model only handles one named product, such as \"Orbix Nova 5G 8 GB 128 GB\" or \"Lumora QLED TV 55-inch\". Please name one." };
     }
     if (!called.some((name) => name.endsWith("_electronics"))) {
-      const request = `Kadaikkan asks for OFFER lines for: ${variant.variantId}`;
+      const request = `Kadaikkan requests offers for: ${variant.variantId}`;
       return { calls: names.filter((name) => name.endsWith("_electronics")).map((name) => [name, { request }]) };
     }
     if (!called.includes("website_rank_offers")) {
@@ -101,7 +101,7 @@ function decide(messages, tools) {
   }
 
   if (system.includes("electronics store")) {
-    if (names.includes("website_get_offer") && userText.includes("OFFER lines")) {
+    if (names.includes("website_get_offer") && (userText.includes("requests offers for:") || userText.includes("OFFER lines"))) {
       if (!called.includes("website_get_offer")) {
         return { calls: [["website_get_offer", { request: userText }]] };
       }
@@ -114,7 +114,7 @@ function decide(messages, tools) {
       return { calls: [["website_get_store_state", {}]] };
     }
     const state = JSON.parse(results[results.length - 1]).result;
-    const asked = userText.includes("OFFER lines") ? (userText.split("for:").pop().match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) || []) : [];
+    const asked = (userText.includes("requests offers for:") || userText.includes("OFFER lines")) ? (userText.split("for:").pop().match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) || []) : [];
     if (!asked.length) {
       return { text: `I am the stand-in model for ${state.store.name}. Ask Kadaikkan to compare a product.` };
     }

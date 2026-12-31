@@ -1,0 +1,36 @@
+// The "What was shared" card says only what the consent step knows, and never invents a field.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { AssistantMount } from "../site.js";
+
+const INFO = { label: "ThiramAI Electronics", host: "127.0.0.1:8082", request: "Kadaikkan requests offers for: orbix-nova-5g-8-128" };
+
+test("an allowed call shows the store, its address and the exact request", () => {
+  const card = AssistantMount.sharedSummary(INFO, "allow");
+  assert.equal(card.title, "What was shared with ThiramAI Electronics");
+  assert.deepEqual(card.rows[0], ["Store", "ThiramAI Electronics (127.0.0.1:8082)"]);
+  assert.deepEqual(card.rows[1], ["Sent", INFO.request]);
+});
+
+test("a declined call says nothing was sent", () => {
+  const card = AssistantMount.sharedSummary(INFO, "decline");
+  assert.deepEqual(card.rows[1], ["Sent", "Nothing. You declined."]);
+});
+
+test("always-allow says later requests show no new card", () => {
+  const card = AssistantMount.sharedSummary(INFO, "always");
+  assert.ok(card.rows.some(([label]) => label === "Later requests"));
+  assert.ok(!AssistantMount.sharedSummary(INFO, "allow").rows.some(([label]) => label === "Later requests"));
+});
+
+test("missing fields are never invented", () => {
+  const card = AssistantMount.sharedSummary({ peerOrigin: "http://127.0.0.1:8083" }, "allow");
+  assert.deepEqual(card.rows[0], ["Store", "http://127.0.0.1:8083"]);
+  assert.deepEqual(card.rows[1], ["Sent", "The request shown on the card above"]);
+});
+
+test("the page has no personal-data form, so the card's claim holds", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(!/<input|<form|type="email"|type="tel"/i.test(html), "index.html now has a form or input.");
+});

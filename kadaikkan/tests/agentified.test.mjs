@@ -326,7 +326,7 @@ class AgentifiedSiteTest {
     }
     assert.ok(instructions.includes("This site cannot place orders, fill a cart, take payment, track orders"));
     assert.ok(instructions.includes("Never rank, add or compare prices yourself."));
-    assert.ok(instructions.includes("Kadaikkan asks for OFFER lines for: <variant ids, comma-separated>"));
+    assert.ok(instructions.includes("Kadaikkan requests offers for: <variant ids, comma-separated>"));
   }
 
   /**

@@ -20,7 +20,7 @@ test("the assistant ranks once, after all three stores have answered, with no ar
   assert.match(hocon, /After all three stores have answered, call website_rank_offers once with no arguments/);
   assert.ok(!hocon.includes("noAnswer"), "The instructions still tell the assistant to pass noAnswer.");
   assert.match(hocon, /Never rank, add or compare prices yourself\./);
-  assert.match(hocon, /Kadaikkan asks for OFFER lines for: <variant ids, comma-separated>/);
+  assert.match(hocon, /Kadaikkan requests offers for: <variant ids, comma-separated>/);
 });
  
 test("the read tool is for questions about the stores, and a comparison does not need it", () => {

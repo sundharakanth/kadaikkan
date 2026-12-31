@@ -14,6 +14,7 @@ const KEY = "offer_" + Catalog.STORE.id;
 test("the request's own words pick the versions, in code", () => {
   const cases = [
     ["orbix-nova-5g-8-128", ["orbix-nova-5g-8-128"]],
+    ["Kadaikkan requests offers for: Orbix Nova 5G 8 GB RAM 128 GB", ["orbix-nova-5g-8-128"]],
     ["Kadaikkan asks for OFFER lines for: Orbix Nova 5G 8 GB RAM 128 GB", ["orbix-nova-5g-8-128"]],
     ["Compare Orbix Nova 5G 8GB 128GB phone across all stores", ["orbix-nova-5g-8-128"]],
     ["Orbix Nova 5G", ["orbix-nova-5g-8-128", "orbix-nova-5g-8-256"]],
@@ -83,7 +84,7 @@ test("get_offer is a read that only the bridge shares, and writes only this stor
  
 test("what an AI model reads has no price: the offers go in private context", async () => {
   const definition = shared.get("get_offer");
-  const result = await definition.execute({ request: "Kadaikkan asks for OFFER lines for: Orbix Nova 5G 8 GB RAM 128 GB" });
+  const result = await definition.execute({ request: "Kadaikkan requests offers for: Orbix Nova 5G 8 GB RAM 128 GB" });
   const visible = { ...result };
   delete visible.sly_data;
   const text = JSON.stringify(visible);

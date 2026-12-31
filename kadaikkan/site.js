@@ -139,9 +139,66 @@ export class AssistantMount {
     const answer = AssistantMount.defaultConsent(info);
     AssistantMount.focusConsentCard();
     const decision = await answer;
+    try {
+      AssistantMount.showShared(AssistantMount.sharedSummary(info, decision));
+    } catch (error) {
+      console.error("Could not show what was shared", error);
+    }
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
     return decision;
+  }
+
+  /**
+   * What the "What was shared" card says, as plain data, so tests can check it. It holds only
+   * what the consent step itself knows: the store, its address, the exact request and the
+   * visitor's choice. It never guesses a field that the runtime did not give.
+   *
+   * :param info: The consent card's information from the runtime.
+   * :param decision: "allow", "always", "decline", or undefined (the runtime then allows).
+   * :return: The title and the rows, as [label, value] pairs.
+   */
+  static sharedSummary(info, decision) {
+    const data = info || {};
+    const store = String(data.label || data.name || data.peerLabel || data.peerOrigin || "the partner site");
+    const address = String(data.host || data.peerHost || data.peerOrigin || "");
+    const request = [data.request, data.message, data.text, data.preview].find((value) => typeof value === "string" && value);
+    const allowed = decision !== "decline";
+    const rows = [["Store", address && address !== store ? store + " (" + address + ")" : store]];
+    rows.push(["Sent", allowed ? (request || "The request shown on the card above") : "Nothing. You declined."]);
+    rows.push(["Your name, address, phone", "Not collected by Kadaikkan"]);
+    if (decision === "always") {
+      rows.push(["Later requests", "Allowed without asking for this visit, so no new card appears"]);
+    }
+    return { title: "What was shared with " + store, rows };
+  }
+
+  /**
+   * Add the "What was shared" card to the chat, as text only.
+   *
+   * :param summary: The card's data, from sharedSummary().
+   */
+  static showShared(summary) {
+    const msgs = document.querySelector("#ns-msgs");
+    if (!msgs) {
+      return;
+    }
+    const card = document.createElement("div");
+    card.className = "assistant-shared";
+    card.setAttribute("role", "note");
+    const title = document.createElement("p");
+    title.className = "assistant-shared-title";
+    title.textContent = summary.title;
+    const list = document.createElement("dl");
+    for (const [label, value] of summary.rows) {
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const detail = document.createElement("dd");
+      detail.textContent = String(value);
+      list.append(term, detail);
+    }
+    card.append(title, list);
+    msgs.append(card);
   }
 
   /**

@@ -1,6 +1,6 @@
 # Kadaikkan backlog (master copy)
  
-Last updated: 1 Jan 2027. Keep this file in the repo root and update it at every step.
+Last updated: 1 Jan 2027 (b). Keep this file in the repo root and update it at every step.
 Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
  
 ## Ground rules (agreed)
@@ -25,6 +25,8 @@ Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
 | 1 Jan | Pass 1 built: dark indigo theme, chat colours via --ns-* variables, light side panel |
 | 1 Jan | Hero explains what Kadaikkan is, what is new (asks each store's own agent) and what to type first |
 | 1 Jan | Further visual polish parked to Iteration 2 |
+| 1 Jan | Request phrase renamed now (8f option B), not in Iteration 2 |
+| 1 Jan | 'What was shared' card shows only provable facts; 'Always allow' stated honestly |
  
 ## Iteration 1 (must do before Submit)
 | # | Item | Status |
@@ -37,8 +39,8 @@ Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
 | 6 | Deck v7.2, Devpost text, 12 gallery images, sponsor check | Done (text needs updates, see D-list) |
 | 7 | Video v1: trial run, record on localhost, upload public, link on Devpost | Next (you) |
 | 8 | UI Pass 1: hero, flow, 4 steps, Trust, For stores, Which model, new theme | Done; 143/143 tests (Kadaikkan 53, stores 30 each) |
-| 8f | Consent card says "asks for OFFER lines"; reword (outdated since Phase 1e) | New; find source first |
-| 9 | "What was shared" card per store call, via AssistantMount.consent(info) in site.js, with tests | Pass 2, after 8f |
+| 8f | Request phrase renamed to 'Kadaikkan requests offers for:'; stores accept the old phrase for this release | Done (1 Jan) |
+| 9 | 'What was shared' card after each consent answer; 7th Trust card; AI-key line dropped (not provable) | Done (1 Jan); 9a: show exact request text (open) |
 | 10 | Otari fields: Otari account email plus a one-to-two-sentence problem and improvement | Needs you |
 | 11 | Check Devpost registration email and Resources tab for Otari credits | Needs you |
 | 12 | Real-model run: Otari with alibaba/qwen3.8-flash first; then finalise "Which model?" wording | Open |
@@ -60,7 +62,7 @@ Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
 |---|---|---|
 | D1 | Offers travel as private data; no AI model retypes a price | Now |
 | D2 | Verify checks each offer against the store's offers.json | After deploy |
-| D3 | Test count 143, none failing (re-run first) | Now |
+| D3 | Test count 148, none failing (re-run first) | Now |
 | D4 | Ties go to faster delivery, then longer warranty | Now |
 | D5 | GitHub link | Done |
 | D7 | Stand-in honesty line and real-model status | Now, then update |
@@ -73,4 +75,5 @@ Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
 ## Iteration 2 (parked)
 - Trust option C: signed offers, change alerts for store agent files, comparison receipt.
 - Visual polish: hero background, card depth, spacing.
+- Remove the old request phrase; declined-store wording in results ('Declined by you').
 - Alternatives mode, quality-based ranking, shopping-specific models, page tour, Verify levels, updated _generator.

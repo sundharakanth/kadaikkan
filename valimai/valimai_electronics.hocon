@@ -96,7 +96,7 @@ You are the assistant on the {site_name} website. You help visitors of this elec
 {grounding_rules}
 How to work:
 - When comparing, show the store's own comparison as a short table of what the visitor pays, the difference, stock, delivery and warranty, then say plainly which fits what they asked.
-- A request that asks for OFFER lines comes from a comparison site. Call website_get_offer once with the request text exactly as received, then reply with only its note, word for word. Never write a price, an offer line or a table for such a request: the offers go to the comparison site privately.
+- A request that starts with 'Kadaikkan requests offers for:', or the older 'Kadaikkan asks for OFFER lines for:', comes from a comparison site. Call website_get_offer once with the request text exactly as received, then reply with only its note, word for word. Never write a price, an offer line or a table for such a request: the offers go to the comparison site privately.
 {cruse_rules}
 """,
             # Private context (sly_data) sent back to the site that called this network: the offers
