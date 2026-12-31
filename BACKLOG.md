@@ -40,7 +40,7 @@ Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
 | 7 | Video v1: trial run, record on localhost, upload public, link on Devpost | Next (you) |
 | 8 | UI Pass 1: hero, flow, 4 steps, Trust, For stores, Which model, new theme | Done; 143/143 tests (Kadaikkan 53, stores 30 each) |
 | 8f | Request phrase renamed to 'Kadaikkan requests offers for:'; stores accept the old phrase for this release | Done (1 Jan) |
-| 9 | 'What was shared' card after each consent answer; 7th Trust card; AI-key line dropped (not provable) | Done (1 Jan); 9a: show exact request text (open) |
+| 9 | 'What was shared' card after each consent answer; 7th Trust card; AI-key line dropped (not provable) | Done (1 Jan), incl. 9a exact request text |
 | 10 | Otari fields: Otari account email plus a one-to-two-sentence problem and improvement | Needs you |
 | 11 | Check Devpost registration email and Resources tab for Otari credits | Needs you |
 | 12 | Real-model run: Otari with alibaba/qwen3.8-flash first; then finalise "Which model?" wording | Open |
@@ -62,7 +62,7 @@ Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
 |---|---|---|
 | D1 | Offers travel as private data; no AI model retypes a price | Now |
 | D2 | Verify checks each offer against the store's offers.json | After deploy |
-| D3 | Test count 148, none failing (re-run first) | Now |
+| D3 | Test count 149, none failing (re-run first) | Now |
 | D4 | Ties go to faster delivery, then longer warranty | Now |
 | D5 | GitHub link | Done |
 | D7 | Stand-in honesty line and real-model status | Now, then update |

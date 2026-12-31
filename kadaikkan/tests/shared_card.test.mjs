@@ -34,3 +34,11 @@ test("the page has no personal-data form, so the card's claim holds", async () =
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(!/<input|<form|type="email"|type="tel"/i.test(html), "index.html now has a form or input.");
 });
+
+test("the card reads the runtime's own field names: peerLabel, peerOrigin, requestText", () => {
+  const info = { peerLabel: "NermAI Electronics", peerOrigin: "http://127.0.0.1:8083", requestText: "Kadaikkan requests offers for: orbix-nova-5g-8-128" };
+  const card = AssistantMount.sharedSummary(info, "allow");
+  assert.equal(card.title, "What was shared with NermAI Electronics");
+  assert.deepEqual(card.rows[0], ["Store", "NermAI Electronics (http://127.0.0.1:8083)"]);
+  assert.deepEqual(card.rows[1], ["Sent", info.requestText]);
+});

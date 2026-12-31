@@ -162,7 +162,7 @@ export class AssistantMount {
     const data = info || {};
     const store = String(data.label || data.name || data.peerLabel || data.peerOrigin || "the partner site");
     const address = String(data.host || data.peerHost || data.peerOrigin || "");
-    const request = [data.request, data.message, data.text, data.preview].find((value) => typeof value === "string" && value);
+    const request = [data.requestText, data.request, data.message, data.text, data.preview].find((value) => typeof value === "string" && value);
     const allowed = decision !== "decline";
     const rows = [["Store", address && address !== store ? store + " (" + address + ")" : store]];
     rows.push(["Sent", allowed ? (request || "The request shown on the card above") : "Nothing. You declined."]);
