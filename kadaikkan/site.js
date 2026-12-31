@@ -166,7 +166,7 @@ export class AssistantMount {
     const allowed = decision !== "decline";
     const rows = [["Store", address && address !== store ? store + " (" + address + ")" : store]];
     rows.push(["Sent", allowed ? (request || "The request shown on the card above") : "Nothing. You declined."]);
-    rows.push(["Checkout details", "None asked for here. Only the request above was sent."]);
+    if (allowed) rows.push(["Checkout details", "None asked for here. Only the request above was sent."]);
     if (decision === "always") {
       rows.push(["Later requests", "Allowed without asking for this visit, so no new card appears"]);
     }

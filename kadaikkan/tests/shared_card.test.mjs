@@ -53,3 +53,9 @@ test("the stand-in model is never called a real LLM", async () => {
   const ui = await readFile(new URL("../runtime/ui.js", import.meta.url), "utf8");
   assert.ok(ui.includes('m === "stand-in" ? "● Test model (not AI)"'), "badge guard missing");
 });
+
+test("a declined card has no checkout row, since nothing was sent", () => {
+  const info = { peerLabel: "ThiramAI Electronics", peerOrigin: "http://127.0.0.1:8082", requestText: "x" };
+  assert.ok(!AssistantMount.sharedSummary(info, "decline").rows.some(([l]) => l === "Checkout details"));
+  assert.ok(AssistantMount.sharedSummary(info, "allow").rows.some(([l]) => l === "Checkout details"));
+});
