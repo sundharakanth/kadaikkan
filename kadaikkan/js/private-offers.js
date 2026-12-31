@@ -3,6 +3,7 @@
 // retypes a price. This module checks every record, turns the valid ones into the lines
 // Ranker.rank() takes, and names any store that sent nothing usable. It touches no page
 // elements.
+import { Declined } from "./declined.js";
 import { PRODUCTS, STORES } from "./directory.js";
 import { Ranker } from "./rank.js";
  
@@ -108,7 +109,7 @@ export class PrivateOffers {
     for (const store of STORES) {
       const list = slyData ? slyData[PrivateOffers.key(store.id)] : undefined;
       if (!Array.isArray(list)) {
-        noAnswer.push({ storeId: store.id, reason: declared.get(store.id) || "failed" });
+        noAnswer.push({ storeId: store.id, reason: Declined.has(store.website) ? "declined" : (declared.get(store.id) || "failed") });
         continue;
       }
       const good = [];

@@ -116,7 +116,7 @@ test("a store the visitor declined is named as declined, only when the call says
   delete data.offer_thiramai;
   assert.match(PrivateOffers.rank(data, {}, page()).summary, /ThiramAI Electronics did not answer/);
   const declined = PrivateOffers.rank(data, { noAnswer: [{ storeId: "thiramai", reason: "declined" }] }, page());
-  assert.match(declined.summary, /ThiramAI Electronics not asked: you declined to contact it/);
+  assert.match(declined.summary, /ThiramAI Electronics was not asked because you declined/);
   const ignored = PrivateOffers.rank(threeStores(), { noAnswer: [{ storeId: "thiramai", reason: "declined" }] }, page());
   assert.equal(ignored.ranking.length, 3, "A store that sent offers is never dropped because a call says declined.");
 });

@@ -219,7 +219,7 @@ export class Ranker {
    */
   static reasonText(reason) {
     if (reason === "declined") {
-      return "not asked: you declined to contact it";
+      return "was not asked because you declined";
     }
     if (reason === "skipped") {
       return "not asked: the assistant reached a limit";

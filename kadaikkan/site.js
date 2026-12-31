@@ -1,3 +1,4 @@
+import { Declined } from "./js/declined.js";
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
@@ -139,6 +140,7 @@ export class AssistantMount {
     const answer = AssistantMount.defaultConsent(info);
     AssistantMount.focusConsentCard();
     const decision = await answer;
+    Declined.note(info, decision);
     try {
       AssistantMount.showShared(AssistantMount.sharedSummary(info, decision));
     } catch (error) {

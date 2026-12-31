@@ -715,7 +715,7 @@ class AgentifiedSiteTest {
     assert.equal(result.unavailable[0].why, "out of stock");
     assert.deepEqual(result.missing.map((row) => row.storeId), ["thiramai"]);
     assert.match(result.summary, /NermAI Electronics: Orbix Nova 5G \(8 GB RAM, 256 GB\) is out of stock\./);
-    assert.match(result.summary, /ThiramAI Electronics not asked: you declined to contact it, so it is not in this comparison\./);
+    assert.match(result.summary, /ThiramAI Electronics was not asked because you declined, so it is not in this comparison\./);
     // A store that sent nothing and was not reported is named too.
     const silent = AgentifiedSiteTest.orbixLines();
     silent.offers.pop();
