@@ -42,3 +42,14 @@ test("the card reads the runtime's own field names: peerLabel, peerOrigin, reque
   assert.deepEqual(card.rows[0], ["Store", "NermAI Electronics (http://127.0.0.1:8083)"]);
   assert.deepEqual(card.rows[1], ["Sent", info.requestText]);
 });
+
+test("the card makes no broad claim about personal data", () => {
+  const card = AssistantMount.sharedSummary({ peerLabel: "ValimAI Electronics", peerOrigin: "http://127.0.0.1:8081", requestText: "x" }, "allow");
+  assert.ok(!card.rows.some(([l]) => /name, address, phone/i.test(l)));
+  assert.ok(card.rows.some(([l]) => l === "Checkout details"));
+});
+
+test("the stand-in model is never called a real LLM", async () => {
+  const ui = await readFile(new URL("../runtime/ui.js", import.meta.url), "utf8");
+  assert.ok(ui.includes('m === "stand-in" ? "● Test model (not AI)"'), "badge guard missing");
+});

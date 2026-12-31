@@ -566,7 +566,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
             // Keep the violation visible; a later successful call must not hide it.
           } else if (ev.verifiedReal || ev.respModel) {
             badge.className = "ns-llmbadge real";
-            badge.textContent = `● real LLM (${ev.respModel || ev.model})`;
+            { const m = ev.respModel || ev.model; badge.textContent = m === "stand-in" ? "● Test model (not AI)" : `● real LLM (${m})`; }
             badge.title = `Verified response from ${ev.respModel || ev.model}.`;
           } else if (ev.phase === "end") {
             badge.className = "ns-llmbadge real";

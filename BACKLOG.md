@@ -62,7 +62,7 @@ Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
 |---|---|---|
 | D1 | Offers travel as private data; no AI model retypes a price | Now |
 | D2 | Verify checks each offer against the store's offers.json | After deploy |
-| D3 | Test count 149, none failing (re-run first) | Now |
+| D3 | Test count 151, none failing (re-run first) | Now |
 | D4 | Ties go to faster delivery, then longer warranty | Now |
 | D5 | GitHub link | Done |
 | D7 | Stand-in honesty line and real-model status | Now, then update |
@@ -77,3 +77,6 @@ Deadline: 11 Jan 2027, 16:00 UTC (9:30 PM IST). Freeze target: 8 to 9 Jan.
 - Visual polish: hero background, card depth, spacing.
 - Remove the old request phrase; declined-store wording in results ('Declined by you').
 - Alternatives mode, quality-based ranking, shopping-specific models, page tour, Verify levels, updated _generator.
+
+| P1 | Badge says "Test model (not AI)" for the stand-in (runtime/ui.js, one guarded line) | Done |
+| P2 | Shared card: "Checkout details: None asked for here" replaces the broad personal-data claim | Done |
